@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ronya'nın Dünyası</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f172a;
+            color: #f1f5f9;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        .fancy-font {
+            font-family: 'Dancing Script', cursive;
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #c084fc, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px rgba(255, 255, 255, 0.1) solid;
+        }
+        .blob {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            filter: blur(100px);
+            border-radius: 50%;
+            z-index: -1;
+            animation: float 15s infinite alternate;
+        }
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(60px, 120px) scale(1.1); }
+        }
+        .card-hover:hover {
+            transform: translateY(-10px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border-color: rgba(244, 114, 182, 0.4);
+        }
+        .profile-frame {
+            position: relative;
+            transition: transform 0.5s ease;
+        }
+        .profile-frame:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Arka Plan Dekorasyonu -->
+    <div class="blob top-[-150px] left-[-100px] opacity-20"></div>
+    <div class="blob bottom-[-150px] right-[-100px] opacity-25" style="animation-delay: -7s;"></div>
+
+    <!-- Navigasyon -->
+    <nav class="sticky top-0 z-50 glass border-b border-white/5 px-6 py-4">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <h1 class="text-3xl font-bold fancy-font gradient-text">Ronyammm</h1>
+            <div class="space-x-8 hidden md:flex uppercase text-[10px] tracking-[0.2em] font-bold text-gray-400">
+                <a href="#about" class="hover:text-pink-400 transition-colors">HAKKINDA</a>
+                <a href="#gallery" class="hover:text-pink-400 transition-colors">GALERİ</a>
+                <a href="#contact" class="hover:text-pink-400 transition-colors">İLETİŞİM</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Bölümü -->
+    <header class="max-w-6xl mx-auto px-6 py-16 md:py-32 flex flex-col md:flex-row items-center gap-16">
+        <div class="flex-1 text-center md:text-left">
+            <span class="inline-block px-4 py-1 rounded-full bg-pink-500/10 text-pink-400 text-xs font-bold tracking-widest uppercase mb-6 border border-pink-500/20">
+                Özel Portfolyo
+            </span>
+            <h2 class="text-6xl md:text-8xl font-black mb-8 leading-none tracking-tighter">
+                Merhaba, <br>
+                <span class="gradient-text">Ronya!</span>
+            </h2>
+            <p class="text-gray-400 text-xl mb-10 max-w-lg leading-relaxed font-light">
+                Bu sayfa senin ve benım ıcındır baskası goremez gıremez, arada sana bakmak  için tasarlandı. Sayfana hosgeldınızz Ronya Hanımm.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                <a href="#gallery" class="bg-white text-slate-950 px-10 py-4 rounded-2xl font-bold hover:bg-pink-500 hover:text-white transition-all duration-300 text-center">
+                    Galeriye Göz At
+                </a>
+                <button class="glass px-10 py-4 rounded-2xl font-bold hover:bg-white/10 transition-all text-center">
+                    Mesaj Bırak
+                </button>
+            </div>
+        </div>
+        
+        <div class="flex-1 flex justify-center">
+            <div class="profile-frame w-72 h-80 md:w-96 md:h-[450px] rounded-[2.5rem] rotate-3 overflow-hidden border-8 border-white/5 shadow-2xl group">
+                <!-- Fotoğraf Kısmı -->
+                <img src="./İMAGES/FOTO1.jpeg" 
+                     alt="Ronya Profil Fotoğrafı" 
+                     class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-60"></div>
+                <div class="absolute bottom-8 left-8">
+                    <p class="text-white font-bold text-xl drop-shadow-lg">SEKSİ ŞEY SENİ</p>
+                    <p class="text-pink-400 text-sm font-medium">İlham Veren kadınn</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Galeri / İlgi Alanları -->
+    <section id="gallery" class="max-w-6xl mx-auto px-6 py-24 border-t border-white/5">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+            <div>
+                <h3 class="text-4xl font-bold mb-4">GALERIMMMIZZr</h3>
+                <p class="text-gray-500 max-w-md">Dikkat edın guzellıgı yuzunden nutkunuz tutulabılır.</p>
+            </div>
+            <div class="text-pink-500 font-bold tracking-widest text-sm italic">#güzelkadınnnronyaa</div>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Galeri Kart 1 -->
+            <div class="group relative overflow-hidden rounded-[2rem] h-96 card-hover">
+                <img src="./İMAGES/FOTO2.jpeg" alt="Galeri Resim 1" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
+                <div class="absolute inset-0 bg-pink-600/20 opacity-0 group-hover:opacity-100 transition duration-500"></div>
+            </div>
+            <!-- Galeri Kart 2 -->
+            <div class="group relative overflow-hidden rounded-[2rem] h-96 card-hover md:mt-12">
+                <img src="./İMAGES/FOTO3.jpeg" alt="Galeri Resim 2" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
+                <div class="absolute inset-0 bg-purple-600/20 opacity-0 group-hover:opacity-100 transition duration-500"></div>
+            </div>
+            <!-- Galeri Kart 3 -->
+            <div class="group relative overflow-hidden rounded-[2rem] h-96 card-hover">
+                <img src="./İMAGES/FOTO5.jpeg" alt="Galeri Resim 3" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
+                <div class="absolute inset-0 bg-blue-600/20 opacity-0 group-hover:opacity-100 transition duration-500"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- İnteraktif Mesaj Bölümü -->
+    <section class="max-w-4xl mx-auto px-6 py-24">
+        <div class="glass p-12 md:p-20 rounded-[4rem] text-center relative overflow-hidden shadow-2xl">
+            <div class="absolute top-0 right-0 p-8 opacity-10">
+                <svg width="120" height="120" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21L14.017 18C14.017 16.8954 14.9124 16 16.017 16H19.017V14H15.017C13.3591 14 12.017 12.658 12.017 11V7C12.017 5.34315 13.3591 4 15.017 4H19.017C20.6738 4 22.017 5.34315 22.017 7V11C22.017 12.658 20.6738 14 19.017 14V16C20.1216 16 21.017 16.8954 21.017 18V21H14.017ZM3.017 21L3.017 18C3.017 16.8954 3.91243 16 5.017 16H8.017V14H4.017C2.35914 14 1.017 12.658 1.017 11V7C1.017 5.34315 2.35914 4 4.017 4H8.017C9.67386 4 11.017 5.34315 11.017 7V11C11.017 12.658 9.67386 14 8.017 14V16C9.12157 16 10.017 16.8954 10.017 18V21H3.017Z"/></svg>
+            </div>
+            <h3 class="text-3xl font-bold mb-8">RONYA SÖZLERİİ</h3>
+            <div id="quote-display" class="text-3xl md:text-4xl fancy-font italic text-pink-300 min-h-[100px] leading-relaxed px-4">
+                "HER MALIN ALICISI VARDIR ."
+            </div>
+            <button onclick="newQuote()" class="mt-12 bg-pink-500/10 hover:bg-pink-500 hover:text-white text-pink-400 px-8 py-3 rounded-full font-bold transition-all border border-pink-500/20 active:scale-95">
+                Yeni Bir İlham Al
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-20 border-t border-white/5 text-center">
+        <div class="mb-8">
+            <span class="text-2xl font-bold fancy-font gradient-text">Ronya</span>
+        </div>
+        <p class="text-gray-600 text-sm tracking-widest uppercase">
+            © 2024 Tasarım Deneyimi • Her Hakka Değer
+        </p>
+    </footer>
+
+    <script>
+        const quotes = [
+            "BENİM ESPRİLERIMI KIMSE ANLAMIYORR.",
+            "TUP BEBEK YAPIP ZENGIN OLACAMM.",
+            "CÜMLE BULAMADIM BUNU SIKISTRIDIM SDSDSFDSFSD.",
+            "DİYET YAPICAKTIM PASTA YEDIRTILER KESKE GELMESEYDIM.",
+            "Gülüşün, en güçlü imzan olsun.",
+        ];
+
+        function newQuote() {
+            const display = document.getElementById('quote-display');
+            display.style.opacity = 0;
+            display.style.transform = 'translateY(10px)';
+            
+            setTimeout(() => {
+                const random = quotes[Math.floor(Math.random() * quotes.length)];
+                display.innerText = `"${random}"`;
+                display.style.opacity = 1;
+                display.style.transform = 'translateY(0px)';
+            }, 400);
+        }
+
+        // JS ile basit geçiş efektleri
+        document.getElementById('quote-display').style.transition = 'all 0.4s ease';
+    </script>
+</body>
+</html>
